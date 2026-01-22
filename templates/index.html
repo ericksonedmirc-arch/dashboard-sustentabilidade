@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Sustentabilidade - MTR e Recicláveis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Login -->
+        <div id="loginSection" class="login-section">
+            <div class="login-box">
+                <h1>🌱 Dashboard Sustentabilidade</h1>
+                <p>MTR e Materiais Recicláveis</p>
+                <form id="loginForm">
+                    <input type="text" id="usuario" placeholder="Usuário" required>
+                    <input type="password" id="senha" placeholder="Senha" required>
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                </form>
+                <p class="hint">Usuário: admin | Senha: admin123</p>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboardSection" class="dashboard-section" style="display: none;">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <h1>📊 Dashboard Indicadores de Sustentabilidade</h1>
+                    <button class="btn btn-secondary" onclick="logout()">Sair</button>
+                </div>
+            </header>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="mudarAba('mtr')">📋 MTR - Manifestos</button>
+                <button class="tab-btn" onclick="mudarAba('reciclaveis')">♻️ Recicláveis - Saída</button>
+            </div>
+
+            <!-- Seção MTR -->
+            <div id="mtrSection" class="tab-content active">
+                <div class="upload-section">
+                    <h2>Upload de Manifestos (Excel)</h2>
+                    <div class="upload-area" id="uploadAreaMTR">
+                        <div class="upload-icon">📁</div>
+                        <div class="upload-text">Arraste seu arquivo Excel ou clique para selecionar</div>
+                        <div class="upload-hint">Formatos: .xlsx, .xls</div>
+                        <input type="file" id="fileMTR" accept=".xlsx,.xls" style="display: none;">
+                        <button class="btn btn-primary" onclick="document.getElementById('fileMTR').click()">Selecionar Arquivo</button>
+                    </div>
+                    <div class="loading" id="loadingMTR" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Processando dados...</p>
+                    </div>
+                </div>
+
+                <div id="mtrDashboard" style="display: none;">
+                    <div class="kpi-grid" id="kpiGridMTR"></div>
+                    <div class="charts-grid" id="chartsGridMTR"></div>
+                    <div class="data-section">
+                        <h3>Dados de MTR</h3>
+                        <div id="tableMTR" class="data-table"></div>
+                    </div>
+                    <div class="export-section">
+                        <button class="btn btn-primary" onclick="exportarExcel('mtr')">📥 Exportar Excel</button>
+                        <button class="btn btn-secondary" onclick="limparMTR()">🔄 Novo Upload</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção Recicláveis -->
+            <div id="reciclaveisSe ction" class="tab-content" style="display: none;">
+                <div class="upload-section">
+                    <h2>Upload de Relatório de Recicláveis (PDF ou Excel)</h2>
+                    <div class="upload-area" id="uploadAreaReciclaveis">
+                        <div class="upload-icon">📁</div>
+                        <div class="upload-text">Arraste seu arquivo ou clique para selecionar</div>
+                        <div class="upload-hint">Formatos: .pdf, .xlsx, .xls</div>
+                        <input type="file" id="fileReciclaveis" accept=".pdf,.xlsx,.xls" style="display: none;">
+                        <button class="btn btn-primary" onclick="document.getElementById('fileReciclaveis').click()">Selecionar Arquivo</button>
+                    </div>
+                    <div class="loading" id="loadingReciclaveis" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Processando dados...</p>
+                    </div>
+                </div>
+
+                <div id="reciclaveisDashboard" style="display: none;">
+                    <div class="kpi-grid" id="kpiGridReciclaveis"></div>
+                    <div class="charts-grid" id="chartsGridReciclaveis"></div>
+                    <div class="data-section">
+                        <h3>Dados de Recicláveis</h3>
+                        <div id="tableReciclaveis" class="data-table"></div>
+                    </div>
+                    <div class="export-section">
+                        <button class="btn btn-primary" onclick="exportarExcel('reciclaveis')">📥 Exportar Excel</button>
+                        <button class="btn btn-secondary" onclick="limparReciclaveis()">🔄 Novo Upload</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mensagens de Erro/Sucesso -->
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+            <div id="successMessage" class="success-message" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
